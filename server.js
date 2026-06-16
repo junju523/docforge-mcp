@@ -103,7 +103,16 @@ async function callGenerate(args) {
     };
   }
   const buf = Buffer.from(await r.arrayBuffer());
-  const out = path.resolve(args.output_path || "document.pdf");
+  // Sandbox the output path to the current working directory — never let an
+  // agent-supplied path overwrite arbitrary files on the host.
+  const cwd = process.cwd();
+  const out = path.resolve(cwd, args.output_path || "document.pdf");
+  if (out !== cwd && !out.startsWith(cwd + path.sep)) {
+    return {
+      content: [{ type: "text", text: "output_path must be inside the current working directory (no absolute paths or ..)." }],
+      isError: true,
+    };
+  }
   try {
     fs.writeFileSync(out, buf);
   } catch (e) {
