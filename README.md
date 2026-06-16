@@ -1,28 +1,28 @@
-# docforge-mcp
+# pdfsmith-mcp
 
-An [MCP](https://modelcontextprotocol.io) server that lets AI agents generate polished **PDF documents** (invoices today; quotes and reports coming) from structured JSON — via [DocForge](https://docforge-rryxbfcsxq-an.a.run.app).
+An [MCP](https://modelcontextprotocol.io) server that lets AI agents generate polished **PDF documents** (invoices today; quotes and reports coming) from structured JSON — via [PDFSmith](https://pdfsmith-rryxbfcsxq-an.a.run.app).
 
 Zero dependencies. One tool: `generate_document`.
 
 ## Setup
 
-Get a free DocForge API key (100 documents/month, no card) at **https://docforge-rryxbfcsxq-an.a.run.app** — click "Get free key".
+Get a free PDFSmith API key (100 documents/month, no card) at **https://pdfsmith-rryxbfcsxq-an.a.run.app** — click "Get free key".
 
 Add to your MCP client config (Claude Desktop, etc.):
 
 ```json
 {
   "mcpServers": {
-    "docforge": {
+    "pdfsmith": {
       "command": "npx",
-      "args": ["github:junju523/docforge-mcp"],
-      "env": { "DOCFORGE_KEY": "df_live_..." }
+      "args": ["github:junju523/pdfsmith-mcp"],
+      "env": { "PDFSMITH_KEY": "df_live_..." }
     }
   }
 }
 ```
 
-(Once published to npm, `"args": ["docforge-mcp"]` will also work.)
+(Once published to npm, `"args": ["pdfsmith-mcp"]` will also work.)
 
 ## The tool
 
@@ -36,7 +36,7 @@ Returns the path to the saved PDF. Subtotal, tax, and total are computed for you
 
 ## Privacy
 
-The server sends only the JSON you pass to the DocForge API and writes the returned PDF locally. DocForge stores only your key and its usage count — not document contents.
+The server sends only the JSON you pass to the PDFSmith API and writes the returned PDF locally. PDFSmith stores only your key and its usage count — not document contents.
 
 ## License
 

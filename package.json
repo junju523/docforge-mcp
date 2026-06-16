@@ -1,12 +1,12 @@
 {
-  "name": "docforge-mcp",
+  "name": "pdfsmith-mcp",
   "version": "0.1.0",
-  "description": "MCP server for DocForge — let AI agents generate polished PDF documents (invoices, soon quotes/reports) from JSON. Zero dependencies.",
-  "bin": { "docforge-mcp": "server.js" },
+  "description": "MCP server for PDFSmith — let AI agents generate polished PDF documents (invoices, soon quotes/reports) from JSON. Zero dependencies.",
+  "bin": { "pdfsmith-mcp": "server.js" },
   "main": "server.js",
   "type": "commonjs",
   "engines": { "node": ">=20" },
-  "keywords": ["mcp", "model-context-protocol", "pdf", "invoice", "ai-agents", "document-generation", "docforge"],
+  "keywords": ["mcp", "model-context-protocol", "pdf", "invoice", "ai-agents", "document-generation", "pdfsmith"],
   "license": "MIT",
   "dependencies": {}
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 
-// docforge-mcp — a tiny, zero-dependency MCP (Model Context Protocol) stdio server
-// that exposes DocForge's document generation as an agent tool.
+// pdfsmith-mcp — a tiny, zero-dependency MCP (Model Context Protocol) stdio server
+// that exposes PDFSmith's document generation as an agent tool.
 // Protocol: newline-delimited JSON-RPC 2.0 over stdin/stdout (MCP stdio transport).
 // Logs go to stderr only — stdout is the protocol channel.
 
@@ -10,9 +10,9 @@ const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
 
-const DOCFORGE_URL =
-  process.env.DOCFORGE_URL || "https://docforge-rryxbfcsxq-an.a.run.app";
-const NAME = "docforge";
+const PDFSMITH_URL =
+  process.env.PDFSMITH_URL || "https://pdfsmith-rryxbfcsxq-an.a.run.app";
+const NAME = "pdfsmith";
 const VERSION = "0.1.0";
 
 const TOOL = {
@@ -58,13 +58,13 @@ function error(id, code, message) {
 }
 
 async function callGenerate(args) {
-  const key = process.env.DOCFORGE_KEY;
+  const key = process.env.PDFSMITH_KEY;
   if (!key) {
     return {
       content: [
         {
           type: "text",
-          text: "DOCFORGE_KEY is not set. Get a free key at " + DOCFORGE_URL,
+          text: "PDFSMITH_KEY is not set. Get a free key at " + PDFSMITH_URL,
         },
       ],
       isError: true,
@@ -72,7 +72,7 @@ async function callGenerate(args) {
   }
   let r;
   try {
-    r = await fetch(DOCFORGE_URL + "/v1/documents", {
+    r = await fetch(PDFSMITH_URL + "/v1/documents", {
       method: "POST",
       headers: { "x-api-key": key, "content-type": "application/json" },
       body: JSON.stringify({ template: args.template, data: args.data }),
@@ -82,7 +82,7 @@ async function callGenerate(args) {
       content: [
         {
           type: "text",
-          text: "Network error calling DocForge: " + String(e.message || e),
+          text: "Network error calling PDFSmith: " + String(e.message || e),
         },
       ],
       isError: true,
@@ -97,7 +97,7 @@ async function callGenerate(args) {
     }
     return {
       content: [
-        { type: "text", text: `DocForge error (${r.status}): ${detail}` },
+        { type: "text", text: `PDFSmith error (${r.status}): ${detail}` },
       ],
       isError: true,
     };
